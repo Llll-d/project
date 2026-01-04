@@ -1,0 +1,53 @@
+# 设置应用所监听的端口号
+server:
+  port: 8080
+
+# 配置应用连接 MySQL 数据库的相关参数
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/work?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # 配置 Spring Data JPA 相关的行为
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQLDialect
+
+# 配置应用连接 MQTT 服务器的相关参数
+mqtt:
+  broker:
+    url: tcp://localhost:1883 # MQTT 服务器地址
+  client:
+    id: museum-monitoring-${random.uuid} # 客户端 ID
+  username: admin # 用户名
+  password: public # 密码
+
+# 配置应用的日志级别
+logging:
+  level:
+    root: INFO
+    org.hibernate: ERROR
+    org.hibernate.SQL: OFF
+    org.hibernate.type: OFF
+    com.museum: INFO
+    org.springframework: WARN
+
+#天气
+weather:
+  api:
+    key: SDuosofcVrhsHIh1a
+
+# 新增：钉钉群机器人配置（核心修改）
+dingtalk:
+  robot:
+    # 替换成你从钉钉复制的Webhook地址https
+    webhook: https://oapi.dingtalk.com/robot/send?access_token=c8e9d64a0d91c8fd8f4449a88ebf9a036f6791379a108e5235c4a88dc1cd682c
+
+# 配置应用连接 MQTT 服务器的相关参数
